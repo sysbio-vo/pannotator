@@ -12,13 +12,13 @@ process SORF_EXTRA {
         "${params.outdir}/final_annotations",
         pattern: "SORFs_bakta/*.json",
         mode: 'copy',
-        enabled: { !params.bundle_annotations }
+        enabled: !params.bundle_annotations
     )
     publishDir (
         "${params.outdir}/final_annotations",
         pattern: "*.sorf-extra.pkl",
         mode: 'copy',
-        enabled: { params.save_intermediate }
+        enabled: params.save_intermediate
     )
 
     input:

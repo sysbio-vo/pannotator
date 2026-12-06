@@ -23,9 +23,11 @@ process FIND_RNAS {
     }
     trap cleanup EXIT
 
-    # Loop through assemblies in batch running bakta on each
-    for asm in ${assemblies}; do
-        id=\$(basename "\$asm" | sed -E 's/(\\.[^.]+)+\$//')
+    # Run bakta on each assembly of the batch, named by its sample ID
+    ${utils.PannotatorUtils.sampleArrays(meta.asm_ids, assemblies)}
+    for i in "\${!sample_ids[@]}"; do
+        id="\${sample_ids[\$i]}"
+        asm="\${asm_files[\$i]}"
         bakta --db ${bakta_db} --rna-only  \
           --output RNAs_bakta  \
           --prefix "\$id" \

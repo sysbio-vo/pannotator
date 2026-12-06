@@ -14,7 +14,7 @@ These parameters are set in `nextflow.config` but are not yet listed in `schema.
 | Parameter                 | Default  | Description                                                                                                    |
 | ------------------------- | -------- | -------------------------------------------------------------------------------------------------------------- |
 | `--bakta_args`            | `""`     | Extra arguments passed through to Bakta.                                                                       |
-| `--bakpack_reduce_outfmt` | `zipped` | Format of the reduced Bakpack JSON output: `zipped` (one archive per batch) or `json` (one file per genome). |
+| `--bakpack_reduce_outfmt` | `zipped` | Format of the reduced Bakpack JSON output: `zipped` (one `.tar.gz` per batch) or `json` (one directory of per-genome files per batch). |
 | `--protannot_temp`        | `2000`   | Temporary disk space (MB) requested from LSF for bulk protein annotation.                                      |
 
 ## Nextflow options

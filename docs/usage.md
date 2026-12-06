@@ -40,6 +40,15 @@ Give the input with **either** `--indir` or `--manifest`. If you give both, or n
     pannotator --manifest /path/to/manifest.csv --outdir out/ -profile docker
     ```
 
+### Sample IDs
+
+Each genome's output files (`<sample>.gff3` and so on) are named after its sample ID:
+
+- With `--indir`, the ID is the file name up to its first dot. `sample1.fasta.gz` becomes `sample1`, and `E.coli_K12.fasta` becomes `E`.
+- With `--manifest`, the ID is taken from the `ID` column, whatever the file is called.
+
+Sample IDs must be unique within a run. If your file names contain dots, use a manifest to set the IDs explicitly.
+
 ## Batching
 
 Genomes are processed in batches of `--batch_size` (default `250`). Per-genome steps such as CDS prediction, RNA prediction and the final short-ORF search run once per batch. This keeps the number of jobs and intermediate files manageable when you annotate thousands of genomes.

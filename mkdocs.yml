@@ -1,6 +1,6 @@
 site_name: Pannotator
 site_description: Scalable pangenome-based annotation of prokaryotic genomes
-site_url: https://sysbio-vo.github.io/pannotator/
+site_url: https://sysbio.org.ua/pannotator/
 repo_url: https://github.com/sysbio-vo/pannotator
 repo_name: sysbio-vo/pannotator
 edit_uri: edit/main/docs/

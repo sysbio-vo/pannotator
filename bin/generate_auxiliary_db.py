@@ -117,11 +117,13 @@ def update_cds_annotation(batch_pickle_paths: Iterable[Path], cds_annotation_bef
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Extract protein annotations from serialised Bakta output data and write an index keyed by aa_hexdigest to generate a Pannotator auxiliary database"
+        description="Extract protein annotations from serialised Bakta output data and write an index "
+        "keyed by aa_hexdigest to generate a Pannotator auxiliary database"
     )
 
     parser.add_argument(
         "-c",
+        "--cds_annotation_pickles",
         "--batch_cds_annotation_pickles",
         type=Path,
         nargs="+",
@@ -131,6 +133,7 @@ if __name__ == "__main__":
 
     parser.add_argument(
         "-i",
+        "--sorf_annotation_pickles",
         "--batch_sorf_annotation_pickles",
         type=Path,
         nargs="+",

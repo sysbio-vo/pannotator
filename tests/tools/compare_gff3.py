@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 
 import argparse
-from collections import defaultdict
-from pathlib import Path
 import csv
 import sys
+from collections import defaultdict
+from pathlib import Path
 
 from BCBio import GFF
 
@@ -12,7 +12,7 @@ from BCBio import GFF
 def parse_gff3_to_dict(gff_path):
     features = {}
 
-    with open(gff_path, 'r') as gff_file:
+    with open(gff_path, "r") as gff_file:
         for record in GFF.parse(gff_file):
             contig_id = record.id
 
@@ -22,19 +22,19 @@ def parse_gff3_to_dict(gff_path):
 
                 qualifiers = {}
                 for qual_key, qual_value in feature.qualifiers.items():
-                    if qual_key == 'ID' or qual_key == 'locus_tag':
+                    if qual_key == "ID" or qual_key == "locus_tag":
                         continue
 
                     if isinstance(qual_value, list):
-                        qualifiers[qual_key] = ','.join(map(str, qual_value))
+                        qualifiers[qual_key] = ",".join(map(str, qual_value))
                     else:
                         qualifiers[qual_key] = str(qual_value)
-                
+
                 features[feature_key] = {
-                    'contig_id': contig_id,
-                    'type': feature.type,
-                    'location': location,
-                    **qualifiers
+                    "contig_id": contig_id,
+                    "type": feature.type,
+                    "location": location,
+                    **qualifiers,
                 }
 
     return features
@@ -61,22 +61,22 @@ def compare_gff3_files(gff_ref_path, gff_test_path):
     print(f"Total features in {gff_ref_path.name}: {len(keys_ref)}")
     print(f"Total features in {gff_test_path.name}: {len(keys_test)}")
     print(f"Common features: {len(keys_ref & keys_test)}")
-    print('-'*80)
+    print("-" * 80)
 
     # features only in ref file
     if only_in_ref:
         print(f"Only in {gff_ref_path.name}: {len(only_in_ref)}")
-        print(f"Features:\n")
+        print("Features:\n")
         for key in sorted(only_in_ref):
             f = features_ref[key]
             print(f"Location: {key}")
             print(f"  Type: {f['type']}")
-            if 'ID' in f:
+            if "ID" in f:
                 print(f"  ID: {f['ID']}")
-            if 'Name' in f:
+            if "Name" in f:
                 print(f"  Name: {f['Name']}")
             print()
-        print('-'*80)
+        print("-" * 80)
 
     # features only in test file
     if only_in_test:
@@ -86,12 +86,12 @@ def compare_gff3_files(gff_ref_path, gff_test_path):
             f = features_test[key]
             print(f"Location: {key}")
             print(f"  Type: {f['type']}")
-            if 'ID' in f:
+            if "ID" in f:
                 print(f"  ID: {f['ID']}")
-            if 'Name' in f:
+            if "Name" in f:
                 print(f"  Name: {f['Name']}")
             print()
-        print('-'*80)
+        print("-" * 80)
 
     # compare common features
     common_keys = keys_ref & keys_test
@@ -106,17 +106,19 @@ def compare_gff3_files(gff_ref_path, gff_test_path):
 
             all_fields = set(f_ref.keys()) | set(f_test.keys())
             for field in all_fields:
-                val_ref = f_ref.get(field, '<missing>')
-                val_test = f_test.get(field, '<missing>')
+                val_ref = f_ref.get(field, "<missing>")
+                val_test = f_test.get(field, "<missing>")
                 if val_ref != val_test:
-                    differences[field].append({
-                        'type': f_ref['type'],
-                        'location': key,
-                        'val_ref': val_ref,
-                        'val_test': val_test,
-                        gff_ref_path.name: val_ref,
-                        gff_test_path.name: val_test
-                    })
+                    differences[field].append(
+                        {
+                            "type": f_ref["type"],
+                            "location": key,
+                            "val_ref": val_ref,
+                            "val_test": val_test,
+                            gff_ref_path.name: val_ref,
+                            gff_test_path.name: val_test,
+                        }
+                    )
 
         if differences:
             has_field_differences = True
@@ -129,11 +131,12 @@ def compare_gff3_files(gff_ref_path, gff_test_path):
                     print(f"      {gff_ref_path.name}: {diff[gff_ref_path.name]}")
                     print(f"      {gff_test_path.name}: {diff[gff_test_path.name]}")
                     print()
-        
+
         else:
             print("No differences found in common features!")
 
     return not (only_in_ref or only_in_test or has_field_differences)
+
 
 def read_pairs(pairs_file: Path) -> list[tuple[Path, Path]]:
     """
@@ -185,13 +188,13 @@ def run_multiple_pairwise(input_file: Path) -> int:
         label = ref_path.name if ref_path.name == test_path.name else f"{ref_path.name} vs {test_path.name}"
         print(f"\n{'=' * 80}")
         print(label)
-        print('=' * 80)
+        print("=" * 80)
         identical = compare_gff3_files(ref_path, test_path)
         results.append((label, identical))
 
     print(f"\n{'=' * 80}")
     print("SUMMARY")
-    print('=' * 80)
+    print("=" * 80)
     print(f"{'Assembly':<40} {'Status':<8}")
     for label, identical in results:
         print(f"{label:<40} {'OK' if identical else 'DIFF':<8}")
@@ -203,9 +206,7 @@ def run_multiple_pairwise(input_file: Path) -> int:
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(
-        description="Compare GFF3 files and report differences (excluding ID/locus_tag)."
-    )
+    parser = argparse.ArgumentParser(description="Compare GFF3 files and report differences (excluding ID/locus_tag).")
 
     single = parser.add_argument_group(
         "single pair comparison",

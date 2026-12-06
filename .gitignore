@@ -10,3 +10,6 @@ data/
 results/
 talisman_report.idea
 work/
+.pytest_cache/
+__pycache__/
+!tests/data/

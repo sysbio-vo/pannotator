@@ -44,6 +44,8 @@ repos:
     hooks:
       - id: prettier
         name: "Prettier (Formatter for Javascript, HTML, CSS, JSON, YAML, Markdown etc.)"
+        # Prettier strips the indentation MkDocs needs for admonitions and content tabs
+        exclude: ^docs/.*\.md$
         args: ["--no-config", "--ignore-path", ".eslintignore", "--write"]
         additional_dependencies:
           - prettier@3.1.0

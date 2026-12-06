@@ -1,0 +1,89 @@
+site_name: Pannotator
+site_description: Scalable pangenome-based annotation of prokaryotic genomes
+site_url: https://sysbio.org.ua/pannotator/
+repo_url: https://github.com/sysbio-vo/pannotator
+repo_name: sysbio-vo/pannotator
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 Institute of Molecular Biology and Genetics of NASU, and Genome Research Ltd.
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Usage: usage.md
+  - Parameters: parameters.md
+  - Clustering: clustering.md
+  - Output: output.md
+  - How it works: pipeline.md
+  - Development:
+      - Overview: development.md
+      - Testing: testing.md
+  - Citation: citation.md
+
+theme:
+  name: material
+  logo: assets/pannotator.svg
+  favicon: assets/pannotator.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - content.code.copy
+    - content.tabs.link
+    - content.action.edit
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - toc.follow
+
+exclude_docs: |
+  hooks/
+  requirements.txt
+
+hooks:
+  - docs/hooks/parameters.py
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/sysbio-vo/pannotator

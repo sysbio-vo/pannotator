@@ -13,3 +13,6 @@ work/
 .pytest_cache/
 __pycache__/
 !tests/data/
+
+# MkDocs build output
+site/

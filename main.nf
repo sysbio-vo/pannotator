@@ -189,7 +189,7 @@ workflow {
 
     SORF_EXTRA(ch_sorf_in)
 
-    if (params.bundle_gff3) {
+    if (params.bundle_annotations) {
         BAKPACK_REDUCE(SORF_EXTRA.out.tar_archives_for_bakpack)
     }
 
